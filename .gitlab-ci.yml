@@ -34,6 +34,7 @@ selenium:
     image: "markadams/chromium-xvfb-py3"
     script:
     - ln -s /usr/local/bin/chromedriver /usr/bin/chromedriver
+    - python3 serve.py &
     - curl http://localhost:8080
     - python3 selenium-test.py
 
