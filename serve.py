@@ -3,6 +3,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import random
 import sys
 
+
 class EvenRand():
     def getRand():
         return random.randrange(0, 1337, 2)
