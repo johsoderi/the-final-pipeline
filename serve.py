@@ -41,5 +41,5 @@ try:
     if sys.argv[1] == "run":
         runServer()
 
-except:
-    pass
+except IndexError:
+    print("To start server, run 'python3 ./serve.py run'")
