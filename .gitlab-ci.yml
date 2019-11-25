@@ -29,6 +29,12 @@ pytest:
     - pip3 install pytest
     - pytest test.py
 
+selenium:
+    stage: test
+    image: "python:3.7"
+    script:
+    - pip3 install selenium
+
 build:app:
    stage: build
    image: docker:19.03.1-dind
