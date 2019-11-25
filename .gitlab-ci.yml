@@ -1,0 +1,53 @@
+services:
+  - docker:19.03.1-dind
+  
+stages:
+  - lint
+  - test
+  - build
+  - deploy
+  
+flake8:
+    stage: lint
+    image: "python:3.7"
+    script:
+    - python -m pip install flake8
+    - flake8 *.py
+    
+pylint:
+    stage: lint
+    image: "python:3.7"
+    script:
+    - pip install pylint
+    - pylint *.py
+    allow_failure: true
+    
+pytest:
+    stage: test
+    image: "python:3.7"
+    script:
+    - pip3 install pytest
+    - pytest test.py
+
+build:app:
+   stage: build
+   image: docker:19.03.1-dind
+   script:
+   - docker info
+   - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+   - docker build -t berragurra/ci-cd:$CI_COMMIT_SHORT_SHA .
+   - docker push "docker.io/berragurra/ci-cd:$CI_COMMIT_SHORT_SHA"
+
+deploy:app:
+  stage: deploy
+  image: 
+    name: bitnami/kubectl:1.13
+    entrypoint: [""]
+  environment:
+    name: joh-env 
+  script:
+  - printenv
+  - sed -e s/changethis/$CI_COMMIT_SHORT_SHA/ ./kubernetes/deployment.yaml
+  - cat ./kubernetes/deployment_new.yaml
+  - kubectl --kubeconfig=${KUBECONFIG} apply -f ./kubernetes/deployment.yaml
+

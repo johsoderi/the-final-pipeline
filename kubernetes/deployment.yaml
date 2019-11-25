@@ -1,0 +1,21 @@
+apiVersion: apps/v1 # for versions before 1.9.0 use apps/v1beta2
+kind: Deployment
+metadata:
+  name: the-final-pipeline
+spec:
+  selector:
+    matchLabels:
+      app: the-final-pipeline
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: the-final-pipeline
+    spec:
+      containers:
+      - name: the-final-pipeline
+        image: berragurra/ci-cd:changethis
+        ports:
+        - containerPort: 8080
+      imagePullSecrets:
+      - name: regcred
