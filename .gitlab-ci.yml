@@ -2,7 +2,6 @@ services:
   - docker:19.03.1-dind
   
 stages:
-        #- lint
   - test
   - build
   - deploy
