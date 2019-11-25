@@ -2,9 +2,11 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import random
 
+
 class EvenRand():
     def getRand():
         return random.randrange(0, 1337, 2)
+
 
 class Server(BaseHTTPRequestHandler, EvenRand):
 
@@ -15,13 +17,14 @@ class Server(BaseHTTPRequestHandler, EvenRand):
         self.end_headers()
         self.text = "<p id=txt>Here's an even number for you: " + \
             str(self.numba) + \
-             "</p><button onclick=\"changeText()\"" + \
-             " type=\"button\">Don't click me!</button>" + \
-             "<script>function changeText() " + \
-             "{document.getElementById(\"txt" + \
-             "\").innerHTML = \"Goodbye!\";}</script>"
+            "</p><button onclick=\"changeText()\"" + \
+            " type=\"button\">Don't click me!</button>" + \
+            "<script>function changeText() " + \
+            "{document.getElementById(\"txt" + \
+            "\").innerHTML = \"Goodbye!\";}</script>"
         self.wfile.write(self.text.encode('UTF-8'))
         return
+
 
 def runServer():
     try:
@@ -32,4 +35,3 @@ def runServer():
     except KeyboardInterrupt:
         print('Keyboard interrupt, shutting down!')
         server.socket.close()
-
