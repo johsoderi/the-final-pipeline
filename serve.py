@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import random
-
+import sys
 
 class EvenRand():
     def getRand():
@@ -35,3 +35,11 @@ def runServer():
     except KeyboardInterrupt:
         print('Keyboard interrupt, shutting down!')
         server.socket.close()
+
+
+try:
+    if sys.argv[1] == "run":
+        runServer()
+
+except:
+    pass
