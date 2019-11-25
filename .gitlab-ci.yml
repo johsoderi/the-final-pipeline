@@ -35,6 +35,7 @@ selenium:
     script:
     - ln -s /usr/local/bin/chromedriver /usr/bin/chromedriver
     - python3 serve.py run &
+    - sleep 10
     - curl http://localhost:8080
     - python3 selenium-test.py
 
