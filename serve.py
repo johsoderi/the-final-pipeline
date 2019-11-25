@@ -18,7 +18,7 @@ class Server(BaseHTTPRequestHandler, EvenRand):
         self.end_headers()
         self.text = "<p id=txt>Here's an even number for you: " + \
             str(self.numba) + \
-            "</p><button onclick=\"changeText()\"" + \
+            "</p><button id=clickything onclick=\"changeText()\"" + \
             " type=\"button\">Don't click me!</button>" + \
             "<script>function changeText() " + \
             "{document.getElementById(\"txt" + \

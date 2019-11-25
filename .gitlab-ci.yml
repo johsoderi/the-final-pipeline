@@ -33,7 +33,12 @@ selenium:
     stage: test
     image: "python:3.7"
     script:
+    - sudo apt install google-chrome-stable=78.0.3904.108-1
     - pip3 install selenium
+    - curl https://chromedriver.storage.googleapis.com/78.0.3904.105/chromedriver_linux64.zip > chromedriver_linux64.zip
+    - sudo unzip chromedriver_linux64.zip -d /usr/bin/
+    - chromedriver
+    - python3 selenium-test.py
 
 build:app:
    stage: build
