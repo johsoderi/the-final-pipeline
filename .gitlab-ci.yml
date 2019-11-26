@@ -59,4 +59,5 @@ deploy:app:
   - sed -i s/changethis/$CI_COMMIT_SHORT_SHA/ ./kubernetes/deployment.yaml
   - cat ./kubernetes/deployment.yaml
   - kubectl --kubeconfig=${KUBECONFIG} apply -f ./kubernetes/deployment.yaml
+  - kubectl expose deployment the-final-pipeline --port=8080 --type=LoadBalancer -n johannes-soderbergeriksson
 
