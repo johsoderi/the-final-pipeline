@@ -58,6 +58,7 @@ deploy:app:
   - printenv
   - sed -i s/changethis/$CI_COMMIT_SHORT_SHA/ ./kubernetes/deployment.yaml
   - cat ./kubernetes/deployment.yaml
+  - kubectl delete deployment the-final-pipeline -n johannes-soderbergeriksson || echo "Could not delete deployment - Not found"
+  - kubectl delete svc the-final-pipeline -n johannes-soderbergeriksson  || echo "Could not delete svc - Not found"
   - kubectl --kubeconfig=${KUBECONFIG} apply -f ./kubernetes/deployment.yaml
-  - kubectl delete deployment the-final-pipeline -n johannes-soderbergeriksson
   - kubectl expose deployment the-final-pipeline --port=8080 --type=LoadBalancer -n johannes-soderbergeriksson
